@@ -3,6 +3,9 @@ server:
 
 spring:
   cloud:
+    loadbalancer:
+      cache:
+        ttl: 5s
     gateway:
       discovery:
         locator:
