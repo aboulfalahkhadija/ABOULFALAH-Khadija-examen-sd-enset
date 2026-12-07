@@ -1,0 +1,15 @@
+server:
+  port: 8082
+
+axon:
+  axonserver:
+    servers: ${AXON_SERVER_HOST:localhost}:8124
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
+
+banking:
+  virement:
+    min-amount-dh: 100.0
+    balance-check-mode: simulated

@@ -1,0 +1,8 @@
+server:
+  port: 8083
+
+banking:
+  chatbot:
+    protocol: MCP
+    beneficiaire-service-url: ${BENEFICIAIRE_SERVICE_URL:http://localhost:8081}
+    virement-service-url: ${VIREMENT_SERVICE_URL:http://localhost:8082}
