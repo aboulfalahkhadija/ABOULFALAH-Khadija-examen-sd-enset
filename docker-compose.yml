@@ -2,9 +2,13 @@ services:
   axonserver:
     image: axoniq/axonserver:latest
     container_name: axonserver
+    hostname: axonserver
     ports:
       - "8024:8024"
       - "8124:8124"
     environment:
+      - AXONIQ_AXONSERVER_NAME=axonserver
+      - AXONIQ_AXONSERVER_HOSTNAME=axonserver
       - AXONIQ_AXONSERVER_DEVMODE_ENABLED=true
+      - AXONIQ_AXONSERVER_STANDALONE=true
     restart: unless-stopped
