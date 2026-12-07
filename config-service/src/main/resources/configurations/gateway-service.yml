@@ -24,14 +24,23 @@ spring:
             allowCredentials: false
       routes:
         - id: beneficiaire-service
-          uri: lb://beneficiaire-service
+          uri: lb://BENEFICIAIRE-SERVICE
           predicates:
             - Path=/api/beneficiaires/**
         - id: virement-service
-          uri: lb://virement-service
+          uri: lb://VIREMENT-SERVICE
           predicates:
             - Path=/api/virements/**
         - id: chat-bot-service
-          uri: lb://chat-bot-service
+          uri: lb://CHAT-BOT-SERVICE
           predicates:
             - Path=/api/chat/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      access: read-only

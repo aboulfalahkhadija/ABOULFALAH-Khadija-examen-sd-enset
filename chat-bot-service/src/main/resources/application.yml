@@ -1,0 +1,43 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: chat-bot-service
+  config:
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+          temperature: 0.2
+    mcp:
+      client:
+        enabled: true
+        name: banking-chatbot-mcp-client
+        version: 1.0.0
+        type: SYNC
+        request-timeout: 20s
+        toolcallback:
+          enabled: true
+        sse:
+          connections:
+            beneficiaire-service:
+              url: ${BENEFICIAIRE_SERVICE_URL:http://localhost:8081}
+            virement-service:
+              url: ${VIREMENT_SERVICE_URL:http://localhost:8082}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -22,6 +22,17 @@ spring:
   jackson:
     serialization:
       fail-on-empty-beans: false
+  ai:
+    mcp:
+      server:
+        name: beneficiaire-mcp-server
+        version: 1.0.0
+        type: SYNC
+        sse-message-endpoint: /mcp/messages
+        capabilities:
+          tool: true
+          resource: false
+          prompt: false
 
 axon:
   axonserver:
