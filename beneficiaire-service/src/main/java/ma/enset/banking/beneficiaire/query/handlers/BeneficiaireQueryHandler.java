@@ -1,6 +1,7 @@
 package ma.enset.banking.beneficiaire.query.handlers;
 
 import lombok.RequiredArgsConstructor;
+import ma.enset.banking.beneficiaire.commonapi.dtos.BeneficiaireListResponse;
 import ma.enset.banking.beneficiaire.commonapi.queries.GetAllBeneficiairesQuery;
 import ma.enset.banking.beneficiaire.commonapi.queries.GetBeneficiaireByIdQuery;
 import ma.enset.banking.beneficiaire.commonapi.queries.GetBeneficiaireByRibQuery;
@@ -9,8 +10,6 @@ import ma.enset.banking.beneficiaire.query.repositories.BeneficiaireRepository;
 import org.axonframework.queryhandling.QueryHandler;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 @RequiredArgsConstructor
 public class BeneficiaireQueryHandler {
@@ -18,8 +17,8 @@ public class BeneficiaireQueryHandler {
     private final BeneficiaireRepository beneficiaireRepository;
 
     @QueryHandler
-    public List<Beneficiaire> handle(GetAllBeneficiairesQuery query) {
-        return beneficiaireRepository.findAll();
+    public BeneficiaireListResponse handle(GetAllBeneficiairesQuery query) {
+        return new BeneficiaireListResponse(beneficiaireRepository.findAll());
     }
 
     @QueryHandler

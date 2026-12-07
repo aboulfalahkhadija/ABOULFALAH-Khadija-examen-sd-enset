@@ -1,6 +1,7 @@
 package ma.enset.banking.beneficiaire.query.controllers;
 
 import lombok.RequiredArgsConstructor;
+import ma.enset.banking.beneficiaire.commonapi.dtos.BeneficiaireListResponse;
 import ma.enset.banking.beneficiaire.commonapi.queries.GetAllBeneficiairesQuery;
 import ma.enset.banking.beneficiaire.commonapi.queries.GetBeneficiaireByIdQuery;
 import ma.enset.banking.beneficiaire.commonapi.queries.GetBeneficiaireByRibQuery;
@@ -27,8 +28,8 @@ public class BeneficiaireQueryController {
     public CompletableFuture<List<Beneficiaire>> getAllBeneficiaires() {
         return queryGateway.query(
                 new GetAllBeneficiairesQuery(),
-                ResponseTypes.multipleInstancesOf(Beneficiaire.class)
-        );
+                ResponseTypes.instanceOf(BeneficiaireListResponse.class)
+        ).thenApply(BeneficiaireListResponse::getItems);
     }
 
     @GetMapping("/{id}")

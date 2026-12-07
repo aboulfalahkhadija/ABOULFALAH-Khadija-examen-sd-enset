@@ -1,6 +1,7 @@
 package ma.enset.banking.virement.query.controllers;
 
 import lombok.RequiredArgsConstructor;
+import ma.enset.banking.virement.commonapi.dtos.VirementListResponse;
 import ma.enset.banking.virement.commonapi.enums.StatutVirement;
 import ma.enset.banking.virement.commonapi.queries.GetAllVirementsQuery;
 import ma.enset.banking.virement.commonapi.queries.GetVirementByIdQuery;
@@ -29,8 +30,8 @@ public class VirementQueryController {
     public CompletableFuture<List<Virement>> getAllVirements() {
         return queryGateway.query(
                 new GetAllVirementsQuery(),
-                ResponseTypes.multipleInstancesOf(Virement.class)
-        );
+                ResponseTypes.instanceOf(VirementListResponse.class)
+        ).thenApply(VirementListResponse::getItems);
     }
 
     @GetMapping("/{id}")
@@ -45,16 +46,16 @@ public class VirementQueryController {
     public CompletableFuture<List<Virement>> getVirementsByBeneficiaire(@PathVariable String beneficiaireId) {
         return queryGateway.query(
                 new GetVirementsByBeneficiaireIdQuery(beneficiaireId),
-                ResponseTypes.multipleInstancesOf(Virement.class)
-        );
+                ResponseTypes.instanceOf(VirementListResponse.class)
+        ).thenApply(VirementListResponse::getItems);
     }
 
     @GetMapping("/statut/{statut}")
     public CompletableFuture<List<Virement>> getVirementsByStatut(@PathVariable StatutVirement statut) {
         return queryGateway.query(
                 new GetVirementsByStatutQuery(statut),
-                ResponseTypes.multipleInstancesOf(Virement.class)
-        );
+                ResponseTypes.instanceOf(VirementListResponse.class)
+        ).thenApply(VirementListResponse::getItems);
     }
 
     @ExceptionHandler(Exception.class)
