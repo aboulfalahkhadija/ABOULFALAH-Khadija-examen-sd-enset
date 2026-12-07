@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: axonserver
+  namespace: banking-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: axonserver
+  template:
+    metadata:
+      labels:
+        app: axonserver
+    spec:
+      hostname: axonserver
+      containers:
+        - name: axonserver
+          image: axoniq/axonserver:latest
+          ports:
+            - containerPort: 8024
+            - containerPort: 8124
+          env:
+            - name: AXONIQ_AXONSERVER_NAME
+              value: "axonserver"
+            - name: AXONIQ_AXONSERVER_HOSTNAME
+              value: "axonserver"
+            - name: AXONIQ_AXONSERVER_STANDALONE
+              value: "true"
+            - name: AXONIQ_AXONSERVER_DEVMODE_ENABLED
+              value: "true"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: axonserver
+  namespace: banking-system
+spec:
+  selector:
+    app: axonserver
+  ports:
+    - name: http
+      port: 8024
+      targetPort: 8024
+    - name: grpc
+      port: 8124
+      targetPort: 8124
