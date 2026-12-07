@@ -28,6 +28,7 @@
     </properties>
 
     <modules>
+        <module>beneficiaire-service</module>
     </modules>
 
     <dependencyManagement>
