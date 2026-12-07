@@ -1,0 +1,36 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: virement-service
+  datasource:
+    url: jdbc:h2:mem:virement-db;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+
+axon:
+  axonserver:
+    servers: ${AXON_SERVER_HOST:localhost}:8124
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
